@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>ورود به حساب کاربری</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Enhanced Background Effects -->
+    <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+    
+    <!-- Glowing Orbs -->
+    <div class="orb"></div>
+    <div class="orb"></div>
+    <div class="orb"></div>
+
+    <div class="login-container">
+        <div class="login-header">
+            <h1>خوش آمدید</h1>
+            <p>لطفاً برای ادامه وارد شوید</p>
+        </div>
+
+        <form>
+            <div class="form-group">
+                <label for="email">ایمیل</label>
+                <input type="email" id="email" placeholder="example@email.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">رمز عبور</label>
+                <input type="password" id="password" placeholder="••••••••" required>
+            </div>
+
+            <div class="remember-forgot">
+                <label class="remember-me">
+                    <input type="checkbox">
+                    مرا به خاطر بسپار
+                </label>
+                <a href="#" class="forgot-password">فراموشی رمز عبور؟</a>
+            </div>
+
+            <button type="submit" class="login-btn">ورود</button>
+
+            <div class="signup-link">
+                حساب کاربری ندارید؟ <a href="#">ثبت‌نام کنید</a>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // Enhanced loading animation with success effects
+        document.querySelector('.login-btn').addEventListener('click', function(e) {
+            e.preventDefault();
+            this.classList.add('loading');
+            
+            // Create ripple effect
+            const ripple = document.createElement('div');
+            ripple.style.cssText = `
+                position: absolute;
+                border-radius: 50%;
+                background: rgba(255, 255, 255, 0.3);
+                transform: scale(0);
+                animation: ripple 0.6s linear;
+                pointer-events: none;
+            `;
+            this.appendChild(ripple);
+            
+            setTimeout(() => ripple.remove(), 600);
+            
+            // Simulate loading for 2.5 seconds
+            setTimeout(() => {
+                this.classList.remove('loading');
+                // Add success animation with confetti effect
+                this.style.background = 'linear-gradient(135deg, #4CAF50 0%, #45a049 100%)';
+                this.textContent = '✓ ورود موفق';
+                
+                // Create confetti effect
+                createConfetti();
+                
+                setTimeout(() => {
+                    this.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%)';
+                    this.textContent = 'ورود';
+                }, 3000);
+            }, 2500);
+        });
+
+        // Enhanced input interactions
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('focus', function() {
+                this.style.transform = 'translateY(-3px) scale(1.02)';
+                this.style.boxShadow = '0 15px 35px rgba(102, 126, 234, 0.2)';
+            });
+            
+            input.addEventListener('blur', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+                this.style.boxShadow = '0 10px 25px rgba(0, 0, 0, 0.1)';
+            });
+
+            // Add typing animation
+            input.addEventListener('input', function() {
+                if (this.value.length > 0) {
+                    this.style.borderColor = 'rgba(76, 175, 80, 0.6)';
+                } else {
+                    this.style.borderColor = 'rgba(255, 255, 255, 0.1)';
+                }
+            });
+        });
+
+        // Enhanced typing effect with gradient animation
+        const header = document.querySelector('.login-header h1');
+        const text = header.textContent;
+        header.textContent = '';
+        
+        let i = 0;
+        const typeWriter = () => {
+            if (i < text.length) {
+                header.textContent += text.charAt(i);
+                i++;
+                setTimeout(typeWriter, 80);
+            }
+        };
+        
+        setTimeout(typeWriter, 800);
+
+        // Enhanced mouse/touch follow effect with magnetic attraction
+        function handlePointerMove(e) {
+            const particles = document.querySelectorAll('.particle');
+            const orbs = document.querySelectorAll('.orb');
+            
+            // Get pointer coordinates (mouse or touch)
+            const clientX = e.clientX || (e.touches && e.touches[0] ? e.touches[0].clientX : 0);
+            const clientY = e.clientY || (e.touches && e.touches[0] ? e.touches[0].clientY : 0);
+            
+            // Reduce intensity on mobile
+            const isMobile = window.innerWidth <= 768;
+            const particleSpeed = isMobile ? 0.002 : 0.005;
+            const orbSpeed = isMobile ? 0.001 : 0.002;
+            
+            particles.forEach((particle, index) => {
+                const speed = (index + 1) * particleSpeed;
+                const x = (clientX - window.innerWidth / 2) * speed;
+                const y = (clientY - window.innerHeight / 2) * speed;
+                particle.style.transform = `translate(${x}px, ${y}px)`;
+            });
+
+            orbs.forEach((orb, index) => {
+                const speed = (index + 1) * orbSpeed;
+                const x = (clientX - window.innerWidth / 2) * speed;
+                const y = (clientY - window.innerHeight / 2) * speed;
+                orb.style.transform = `translate(${x}px, ${y}px)`;
+            });
+        }
+
+        // Add both mouse and touch event listeners
+        document.addEventListener('mousemove', handlePointerMove);
+        document.addEventListener('touchmove', handlePointerMove, { passive: true });
+
+        // Enhanced form validation with visual feedback
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email');
+            const password = document.getElementById('password');
+            let isValid = true;
+            
+            if (!email.value || !email.value.includes('@')) {
+                email.style.animation = 'shake 0.6s ease-in-out';
+                email.style.borderColor = 'rgba(255, 99, 99, 0.8)';
+                setTimeout(() => {
+                    email.style.animation = '';
+                    email.style.borderColor = 'rgba(255, 255, 255, 0.1)';
+                }, 600);
+                isValid = false;
+            }
+            
+            if (!password.value || password.value.length < 6) {
+                password.style.animation = 'shake 0.6s ease-in-out';
+                password.style.borderColor = 'rgba(255, 99, 99, 0.8)';
+                setTimeout(() => {
+                    password.style.animation = '';
+                    password.style.borderColor = 'rgba(255, 255, 255, 0.1)';
+                }, 600);
+                isValid = false;
+            }
+            
+            if (isValid) {
+                // Success animation with container glow
+                document.querySelector('.login-container').style.animation = 'bounce 0.8s ease, glow 2s ease-in-out';
+                setTimeout(() => {
+                    document.querySelector('.login-container').style.animation = 'slideInUp 1.2s cubic-bezier(0.16, 1, 0.3, 1), glow 4s ease-in-out infinite alternate';
+                }, 2000);
+            }
+        });
+
+        // Enhanced hover/touch effects with 3D transforms (desktop only)
+        if (window.innerWidth > 768) {
+            document.querySelectorAll('.form-group').forEach(group => {
+                group.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateX(-8px) rotateY(2deg)';
+                    this.style.transition = 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)';
+                });
+                
+                group.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateX(0) rotateY(0deg)';
+                });
+            });
+        }
+
+        // Mobile touch feedback
+        if (window.innerWidth <= 768) {
+            document.querySelectorAll('.form-group').forEach(group => {
+                group.addEventListener('touchstart', function() {
+                    this.style.transform = 'scale(0.98)';
+                    this.style.transition = 'transform 0.1s ease';
+                });
+                
+                group.addEventListener('touchend', function() {
+                    this.style.transform = 'scale(1)';
+                });
+            });
+
+            // Add touch feedback for buttons
+            document.querySelectorAll('button, input[type="checkbox"], a').forEach(element => {
+                element.addEventListener('touchstart', function() {
+                    this.style.transform = 'scale(0.95)';
+                    this.style.transition = 'transform 0.1s ease';
+                });
+                
+                element.addEventListener('touchend', function() {
+                    this.style.transform = 'scale(1)';
+                });
+            });
+        }
+
+        // Add ripple effect CSS
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Confetti effect function (optimized for mobile)
+        function createConfetti() {
+            const colors = ['#667eea', '#764ba2', '#f093fb', '#4CAF50'];
+            const isMobile = window.innerWidth <= 768;
+            const confettiCount = isMobile ? 25 : 50; // Reduce particles on mobile
+            
+            for (let i = 0; i < confettiCount; i++) {
+                const confetti = document.createElement('div');
+                confetti.style.cssText = `
+                    position: fixed;
+                    width: 10px;
+                    height: 10px;
+                    background: ${colors[Math.floor(Math.random() * colors.length)]};
+                    top: 50%;
+                    left: 50%;
+                    pointer-events: none;
+                    z-index: 1000;
+                    animation: confettiFall ${2 + Math.random() * 3}s linear forwards;
+                `;
+                
+                const angle = Math.random() * 360;
+                const velocity = 50 + Math.random() * 100;
+                const x = Math.cos(angle * Math.PI / 180) * velocity;
+                const y = Math.sin(angle * Math.PI / 180) * velocity;
+                
+                confetti.style.setProperty('--x', x + 'px');
+                confetti.style.setProperty('--y', y + 'px');
+                
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => confetti.remove(), 5000);
+            }
+            
+            // Add confetti animation CSS
+            const confettiStyle = document.createElement('style');
+            confettiStyle.textContent = `
+                @keyframes confettiFall {
+                    0% {
+                        transform: translate(0, 0) rotate(0deg);
+                        opacity: 1;
+                    }
+                    100% {
+                        transform: translate(var(--x), var(--y)) rotate(720deg);
+                        opacity: 0;
+                    }
+                }
+            `;
+            document.head.appendChild(confettiStyle);
+        }
+
+        // Add parallax scrolling effect (desktop only)
+        if (window.innerWidth > 768) {
+            window.addEventListener('scroll', function() {
+                const scrolled = window.pageYOffset;
+                const particles = document.querySelectorAll('.particle');
+                
+                particles.forEach((particle, index) => {
+                    const speed = (index + 1) * 0.1;
+                    particle.style.transform += ` translateY(${scrolled * speed}px)`;
+                });
+            });
+        }
+
+        // Add keyboard navigation effects
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                const activeElement = document.activeElement;
+                if (activeElement.tagName === 'INPUT') {
+                    activeElement.style.transform = 'scale(1.05)';
+                    setTimeout(() => {
+                        activeElement.style.transform = 'scale(1)';
+                    }, 150);
+                }
+            }
+        });
+
+        // Handle orientation change and resize
+        function handleResize() {
+            const isMobile = window.innerWidth <= 768;
+            const particles = document.querySelectorAll('.particle');
+            
+            // Adjust particle visibility based on screen size
+            particles.forEach((particle, index) => {
+                if (isMobile) {
+                    // Hide extra particles on mobile
+                    if (window.innerWidth <= 360) {
+                        particle.style.display = index < 4 ? 'block' : 'none';
+                    } else {
+                        particle.style.display = index < 6 ? 'block' : 'none';
+                    }
+                } else {
+                    particle.style.display = 'block';
+                }
+            });
+            
+            // Adjust animation speeds
+            const animationDuration = isMobile ? '18s' : '12s';
+            particles.forEach(particle => {
+                particle.style.animationDuration = animationDuration;
+            });
+        }
+
+        // Add resize and orientation change listeners
+        window.addEventListener('resize', handleResize);
+        window.addEventListener('orientationchange', function() {
+            setTimeout(handleResize, 100); // Delay to ensure proper dimensions
+        });
+
+        // Initial call
+        handleResize();
+
+        // Prevent zoom on double tap (iOS)
+        let lastTouchEnd = 0;
+        document.addEventListener('touchend', function(event) {
+            const now = (new Date()).getTime();
+            if (now - lastTouchEnd <= 300) {
+                event.preventDefault();
+            }
+            lastTouchEnd = now;
+        }, false);
+
+        // Add iOS-specific optimizations
+        if (/iPad|iPhone|iPod/.test(navigator.userAgent)) {
+            // Prevent bounce scrolling
+            document.body.style.position = 'fixed';
+            document.body.style.width = '100%';
+            document.body.style.height = '100%';
+            document.body.style.overflow = 'hidden';
+            
+            // Re-enable scrolling for the main container
+            document.querySelector('.login-container').style.overflow = 'auto';
+            document.querySelector('.login-container').style.height = '100vh';
+        }
+    </script>
+</body>
+</html>
